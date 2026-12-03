@@ -15,6 +15,7 @@
       "space e": "project_panel::ToggleFocus",
       "g r": "editor::FindAllReferences",
       "space c r": "editor::Rename",
+      "space c a": "editor::ToggleCodeActions",
       "-": "workspace::ToggleRightDock",
       "space /": "pane::DeploySearch"
     }
@@ -30,6 +31,13 @@
     "bindings": {
       "ctrl-j": "menu::SelectNext",
       "ctrl-k": "menu::SelectPrevious"
+    }
+  },
+  {
+    "context": "Editor && (showing_code_actions || showing_completions)",
+    "bindings": {
+      "ctrl-j": "editor::ContextMenuNext",
+      "ctrl-k": "editor::ContextMenuPrevious"
     }
   },
   {
