@@ -1,0 +1,89 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+command_timeout = 200
+
+# Left: where you are and the prompt
+format = "$directory$character"
+
+# Right: project language + version, then git branch
+right_format = """
+$nodejs\
+$bun\
+$deno\
+$python\
+$rust\
+$golang\
+$ruby\
+$java\
+$php\
+$lua\
+$elixir\
+$zig\
+$git_branch"""
+
+[character]
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+truncation_length = 2
+truncation_symbol = "…/"
+style = "bold"
+repo_root_style = "bold cyan"
+repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+read_only = " "
+
+[git_branch]
+symbol = " "
+format = "[$symbol$branch]($style)"
+style = "italic cyan"
+
+# Languages: Nerd Font glyph + version, e.g. " v22.11.0"
+[nodejs]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[bun]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[deno]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[python]
+symbol = " "
+format = "[$symbol$pyenv_prefix($version)( \\($virtualenv\\))]($style) "
+
+[rust]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[golang]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[ruby]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[java]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[php]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[lua]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[elixir]
+symbol = " "
+format = "[$symbol($version)]($style) "
+
+[zig]
+symbol = " "
+format = "[$symbol($version)]($style) "
