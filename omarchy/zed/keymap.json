@@ -12,6 +12,7 @@
     "context": "Editor && vim_mode == normal && !menu",
     "bindings": {
       "space f": "file_finder::Toggle",
+      "space space": "file_finder::Toggle",
       "space e": "project_panel::ToggleFocus",
       "g r": "editor::FindAllReferences",
       "space c r": "editor::Rename",
