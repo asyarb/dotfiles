@@ -36,6 +36,35 @@ zinit snippet OMZP::command-not-found
 
 zinit cdreplay -q
 
+# --- Transient prompt --------------------------------------------------------
+# Once a command runs, its prompt collapses to just ❯; only the line you're
+# typing on shows the full prompt. Starship has no native zsh transience.
+if (( $+commands[starship] )) && [[ -n $PROMPT ]]; then
+  _starship_full_prompt=$PROMPT
+  _starship_full_rprompt=$RPROMPT
+
+  _transient_prompt_collapse() {
+    PROMPT='$(starship module character --status="${STARSHIP_CMD_STATUS:-0}")'
+    RPROMPT=''
+    zle && zle reset-prompt
+  }
+
+  _transient_prompt_restore() {
+    PROMPT=$_starship_full_prompt
+    RPROMPT=$_starship_full_rprompt
+  }
+
+  autoload -Uz add-zle-hook-widget add-zsh-hook
+  add-zle-hook-widget line-finish _transient_prompt_collapse
+  add-zsh-hook precmd _transient_prompt_restore
+
+  # Ctrl+C aborts the line without line-finish, so collapse there too
+  TRAPINT() {
+    zle && _transient_prompt_collapse
+    return $(( 128 + $1 ))
+  }
+fi
+
 # --- History (on top of Omarchy's) -------------------------------------------
 setopt hist_save_no_dups
 setopt hist_find_no_dups
