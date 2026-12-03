@@ -17,7 +17,8 @@
       "space c r": "editor::Rename",
       "space c a": "editor::ToggleCodeActions",
       "-": "workspace::ToggleRightDock",
-      "space /": "pane::DeploySearch"
+      "space /": "pane::DeploySearch",
+      "space t": "terminal_panel::Toggle"
     }
   },
   {
