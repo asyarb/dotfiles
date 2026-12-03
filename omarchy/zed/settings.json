@@ -1,141 +1,173 @@
 {
-   "ui_font_size": 16.0,
-   "buffer_font_size": 15.0,
-   "git": {
-      "date_format": "locale"
-   },
-   "disable_ai": true,
-   "tabs": {
-      "git_status": false
-   },
-   "title_bar": {
-      "open_menus_on_hover": false,
-      "button_layout": "platform_default",
-      "show_menus": false,
-      "show_user_picture": true,
-      "show_user_menu": true,
-      "show_sign_in": true,
-      "show_branch_name": true,
-      "show_worktree_name": true,
-      "show_branch_status_icon": true
-   },
-   "window_title_format": "${projectName}${separator}${fileName}",
-   "vim": {
-      "toggle_relative_line_numbers": true
-   },
-   "scrollbar": {
-      "show": "never"
-   },
-   "debugger": {
-      "button": false,
-   },
-   "status_bar": {
-      "show_active_file": true,
-      "cursor_position_button": true,
-      "pending_keystrokes_indicator": true,
-      "active_language_button": true,
-      "line_endings_button": false,
-      "active_encoding_button": "non_utf8",
-   },
-   "project_panel": {
-      "dock": "right",
-      "button": true,
-   },
-   "outline_panel": {
-      "dock": "right",
-      "button": false,
-   },
-   "git_panel": {
-      "dock": "right",
-      "button": false,
-   },
-   "collaboration_panel": {
-      "dock": "right",
-      "button": false,
-   },
-   "agent": {
-      "dock": "left",
-      "button": false,
-   },
-   "search": {
-      "button": true,
-   },
-   "edit_predictions": {
-      "button": false,
-   },
-   "global_lsp_settings": {
-      "button": false,
-   },
-   "toolbar": {
-      "agent_review": true,
-      "breadcrumbs": false,
-      "quick_actions": false,
-      "selections_menu": false,
-      "code_actions": false,
-   },
-   "terminal": {
-      "button": false,
-      "toolbar": {
-         "breadcrumbs": false,
-      },
-   },
-   "format_on_save": "on",
-   "languages": {
-      "JavaScript": {
-         "formatter": { "language_server": { "name": "oxfmt" } },
-      },
-      "JSX": {
-         "formatter": { "language_server": { "name": "oxfmt" } },
-      },
-      "TypeScript": {
-         "formatter": { "language_server": { "name": "oxfmt" } },
-      },
-      "TSX": {
-         "formatter": { "language_server": { "name": "oxfmt" } },
-      },
-      "JSON": {
-         "formatter": { "language_server": { "name": "oxfmt" } },
-      },
-      "JSONC": {
-         "formatter": { "language_server": { "name": "oxfmt" } },
-      },
-      "CSS": {
-         "formatter": { "language_server": { "name": "oxfmt" } },
-      },
-      "Markdown": {
-         "format_on_save": "on",
-         "formatter": { "language_server": { "name": "oxfmt" } },
-      },
-   },
-   "tab_size": 3,
-   "relative_line_numbers": "disabled",
-   "icon_theme": "VSCode Icons for Zed (Dark Angular)",
-   "telemetry": {
-      "diagnostics": false,
-      "metrics": false,
-      "anthropic_retention": false,
-   },
-   "session": {
-      "trust_all_worktrees": true,
-   },
-   "vim_mode": true,
-   "theme": "Tokyo Night",
-   "buffer_font_family": "JetBrainsMono Nerd Font",
-   "colorize_brackets": true,
-   "tab_bar": {
-      "show": false,
-   },
-   "max_tabs": 1,
-   "theme_overrides": {
-      "Tokyo Night": {
-         "accents": [
-            "#e0af68",
-            "#bb9af7",
-            "#9ece6a",
-            "#f7768e",
-            "#7dcfff",
-            "#ff9e64",
-         ],
-      },
-   },
+  "ui_font_size": 16.0,
+  "buffer_font_size": 15.0,
+  "git": {
+    "date_format": "locale"
+  },
+  "disable_ai": true,
+  "tabs": {
+    "git_status": false
+  },
+  "title_bar": {
+    "open_menus_on_hover": false,
+    "button_layout": "platform_default",
+    "show_menus": false,
+    "show_user_picture": true,
+    "show_user_menu": true,
+    "show_sign_in": true,
+    "show_branch_name": true,
+    "show_worktree_name": true,
+    "show_branch_status_icon": true
+  },
+  "window_title_format": "${projectName}${separator}${fileName}",
+  "vim": {
+    "toggle_relative_line_numbers": true
+  },
+  "scrollbar": {
+    "show": "never"
+  },
+  "debugger": {
+    "button": false
+  },
+  "status_bar": {
+    "show_active_file": true,
+    "cursor_position_button": true,
+    "pending_keystrokes_indicator": true,
+    "active_language_button": true,
+    "line_endings_button": false,
+    "active_encoding_button": "non_utf8"
+  },
+  "project_panel": {
+    "dock": "right",
+    "button": true
+  },
+  "outline_panel": {
+    "dock": "right",
+    "button": false
+  },
+  "git_panel": {
+    "dock": "right",
+    "button": false
+  },
+  "collaboration_panel": {
+    "dock": "right",
+    "button": false
+  },
+  "agent": {
+    "dock": "left",
+    "button": false
+  },
+  "search": {
+    "button": true
+  },
+  "edit_predictions": {
+    "button": false
+  },
+  "global_lsp_settings": {
+    "button": false
+  },
+  "toolbar": {
+    "agent_review": true,
+    "breadcrumbs": false,
+    "quick_actions": false,
+    "selections_menu": false,
+    "code_actions": false
+  },
+  "terminal": {
+    "button": false,
+    "toolbar": {
+      "breadcrumbs": false
+    }
+  },
+  "format_on_save": "on",
+  "languages": {
+    "JavaScript": {
+      "formatter": {
+        "language_server": {
+          "name": "oxfmt"
+        }
+      }
+    },
+    "JSX": {
+      "formatter": {
+        "language_server": {
+          "name": "oxfmt"
+        }
+      }
+    },
+    "TypeScript": {
+      "formatter": {
+        "language_server": {
+          "name": "oxfmt"
+        }
+      }
+    },
+    "TSX": {
+      "formatter": {
+        "language_server": {
+          "name": "oxfmt"
+        }
+      }
+    },
+    "JSON": {
+      "formatter": {
+        "language_server": {
+          "name": "oxfmt"
+        }
+      }
+    },
+    "JSONC": {
+      "formatter": {
+        "language_server": {
+          "name": "oxfmt"
+        }
+      }
+    },
+    "CSS": {
+      "formatter": {
+        "language_server": {
+          "name": "oxfmt"
+        }
+      }
+    },
+    "Markdown": {
+      "format_on_save": "on",
+      "formatter": {
+        "language_server": {
+          "name": "oxfmt"
+        }
+      }
+    }
+  },
+  "tab_size": 3,
+  "relative_line_numbers": "disabled",
+  "icon_theme": "VSCode Icons for Zed (Dark Angular)",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "vim_mode": true,
+  "theme": "Tokyo Night",
+  "buffer_font_family": "GeistMono Nerd Font",
+  "colorize_brackets": true,
+  "tab_bar": {
+    "show": false
+  },
+  "max_tabs": 1,
+  "theme_overrides": {
+    "Tokyo Night": {
+      "accents": [
+        "#e0af68",
+        "#bb9af7",
+        "#9ece6a",
+        "#f7768e",
+        "#7dcfff",
+        "#ff9e64"
+      ]
+    }
+  }
 }
