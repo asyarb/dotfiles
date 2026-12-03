@@ -77,3 +77,4 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons $real
 # --- Aliases (override Omarchy's here) ---------------------------------------
 alias lg="lazygit"
 alias dc="docker compose"
+alias zed="zeditor"
