@@ -30,12 +30,14 @@ vim.g.lazyvim_prettier_needs_config = true
 vim.g.lazyvim_mini_snippets_in_completion = false
 vim.opt_local.spell = false
 
--- Enable WSL system clipboard
-if vim.fn.has("wsl") == 1 then
-	vim.g.clipboard = {
-		name = "win32yank-wsl",
-		copy = { ["+"] = "win32yank.exe -i --crlf", ["*"] = "win32yank.exe -i --crlf" },
-		paste = { ["+"] = "win32yank.exe -o --lf", ["*"] = "win32yank.exe -o --lf" },
-		cache_enabled = true,
-	}
+-- Platform-specific setup (see lua/config/platform.lua)
+local platform = require("config.platform")
+if platform.is_wsl then
+	require("platform.wsl").setup()
+end
+if platform.is_omarchy then
+	-- Copy/paste through tmux, SSH and herdr sessions (Omarchy's default).
+	require("platform.omarchy.remote_clipboard").setup()
+	-- Follow the system theme and keep the background transparent.
+	require("platform.omarchy").setup()
 end
