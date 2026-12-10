@@ -34,6 +34,45 @@ keybind = super+control+shift+alt+arrow_up=resize_split:up,100
 keybind = super+control+shift+alt+arrow_left=resize_split:left,100
 keybind = super+control+shift+alt+arrow_right=resize_split:right,100
 
+# Splits, ported from the Rex/tmux setup (macos/rex.lua). Prefix ctrl+a.
+# New splits and tabs start in the current directory.
+keybind = ctrl+a>ctrl+a=text:\x01
+keybind = ctrl+a>v=new_split:right
+keybind = ctrl+a>s=new_split:down
+keybind = ctrl+a>c=new_tab
+# ctrl+a 1-9: go to that tab (tab 9 is the last tab, as in Ghostty's defaults).
+keybind = ctrl+a>1=goto_tab:1
+keybind = ctrl+a>2=goto_tab:2
+keybind = ctrl+a>3=goto_tab:3
+keybind = ctrl+a>4=goto_tab:4
+keybind = ctrl+a>5=goto_tab:5
+keybind = ctrl+a>6=goto_tab:6
+keybind = ctrl+a>7=goto_tab:7
+keybind = ctrl+a>8=goto_tab:8
+keybind = ctrl+a>9=last_tab
+keybind = ctrl+a>h=resize_split:left,50
+keybind = ctrl+a>j=resize_split:down,50
+keybind = ctrl+a>k=resize_split:up,50
+keybind = ctrl+a>l=resize_split:right,50
+
+# ctrl+a r: resize mode, h/j/k/l repeat until enter or escape.
+keybind = ctrl+a>r=activate_key_table:resize
+keybind = resize/h=resize_split:left,50
+keybind = resize/j=resize_split:down,50
+keybind = resize/k=resize_split:up,50
+keybind = resize/l=resize_split:right,50
+keybind = resize/enter=deactivate_key_table
+keybind = resize/escape=deactivate_key_table
+
+# Split focus. ctrl+h/j/k/l itself is handled by the program in the split:
+# Neovim moves between its own windows and, at its edge, presses these keys
+# through Hyprland (nvim lua/platform/ghostty.lua); zsh presses them directly
+# (omarchy/.zshrc). They also work by hand.
+keybind = ctrl+alt+arrow_left=goto_split:left
+keybind = ctrl+alt+arrow_down=goto_split:down
+keybind = ctrl+alt+arrow_up=goto_split:up
+keybind = ctrl+alt+arrow_right=goto_split:right
+
 # Slowdown mouse scrolling
 mouse-scroll-multiplier = 0.95
 

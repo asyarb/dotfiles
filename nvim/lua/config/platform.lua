@@ -11,6 +11,11 @@ M.is_wsl = vim.fn.has("wsl") == 1
 -- Rex terminal sets REX_BLOCK in the shells it starts.
 M.in_rex = vim.env.REX_BLOCK ~= nil
 
+-- Ghostty running locally under Hyprland (not over SSH, where Hyprland is out of reach).
+M.in_ghostty_hyprland = vim.env.TERM_PROGRAM == "ghostty"
+	and vim.env.HYPRLAND_INSTANCE_SIGNATURE ~= nil
+	and vim.env.SSH_CONNECTION == nil
+
 -- Omarchy 4 keeps the active theme in ~/.local/state, Omarchy 3 in ~/.config.
 local omarchy_theme_dirs = {
 	home .. "/.local/state/omarchy/current/theme",

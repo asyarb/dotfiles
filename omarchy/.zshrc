@@ -74,6 +74,29 @@ setopt hist_find_no_dups
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons $realpath'
 
+# --- Ghostty split navigation ------------------------------------------------
+# ctrl+h/j/k/l at the prompt moves to the neighbouring Ghostty split, like
+# Neovim does at its edge (nvim lua/platform/ghostty.lua). Ghostty can't be told
+# to change focus, so Hyprland presses the ctrl+alt+arrow chord that
+# omarchy/ghostty/config binds to goto_split. Programs you run get the keys.
+if [[ $TERM_PROGRAM == ghostty && -n $HYPRLAND_INSTANCE_SIGNATURE && -z $SSH_CONNECTION ]] \
+  && (( $+commands[hyprctl] )); then
+  _ghostty_focus_split() {
+    local key=${WIDGET#ghostty-focus-}
+    hyprctl eval "
+local key = { mods = 'CTRL ALT', key = '$key' }
+hl.dispatch(hl.dsp.send_key_state({ mods = key.mods, key = key.key, state = 'down' }))
+hl.timer(function()
+  hl.dispatch(hl.dsp.send_key_state({ mods = key.mods, key = key.key, state = 'up' }))
+end, { timeout = 50, type = 'oneshot' })" >/dev/null 2>&1 &!
+  }
+  for _key _arrow in h Left j Down k Up l Right; do
+    zle -N ghostty-focus-$_arrow _ghostty_focus_split
+    bindkey "^$_key" ghostty-focus-$_arrow
+  done
+  unset _key _arrow
+fi
+
 # --- Aliases (override Omarchy's here) ---------------------------------------
 alias lg="lazygit"
 alias dc="docker compose"
