@@ -1,6 +1,14 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
+# --- Ghostty shell integration -----------------------------------------------
+# Ghostty starts bash, which ~/.bashrc swaps for zsh, so Ghostty's automatic
+# zsh integration never loads. Load it by hand: it reports the current
+# directory, so new tabs, splits and windows open where you are.
+if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
+  source "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration"
+fi
+
 # --- Zinit -------------------------------------------------------------------
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
