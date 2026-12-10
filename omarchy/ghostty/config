@@ -14,6 +14,10 @@ confirm-close-surface=false
 resize-overlay = never
 gtk-toolbar-style = flat
 
+# Tabs: only as wide as their titles, in a bar at the bottom
+gtk-wide-tabs = false
+gtk-tabs-location = bottom
+
 # Cursor styling
 cursor-style = "block"
 cursor-style-blink = false
