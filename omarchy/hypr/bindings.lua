@@ -31,3 +31,6 @@
 hl.unbind("SUPER + Home")       -- was: Restore window width
 hl.unbind("SUPER + ALT + Home") -- was: Save window width
 o.bind("Home", "Screenshot", "omarchy-capture-screenshot")
+
+-- ctrl+h/j/k/l moves between Ghostty splits, or goes to nvim/fzf/the prompt.
+require("hypr.ghostty")

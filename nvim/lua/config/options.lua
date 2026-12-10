@@ -35,6 +35,12 @@ local platform = require("config.platform")
 if platform.is_wsl then
 	require("platform.wsl").setup()
 end
+if platform.in_ghostty_hyprland then
+	-- Put "Nvim" in the window title, so Hyprland hands ctrl+h/j/k/l to nvim
+	-- even when it was started by another program, like git commit or lazygit
+	-- (omarchy/hypr/ghostty.lua).
+	vim.opt.title = true
+end
 if platform.is_omarchy then
 	-- Copy/paste through tmux, SSH and herdr sessions (Omarchy's default).
 	require("platform.omarchy.remote_clipboard").setup()
