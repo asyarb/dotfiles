@@ -1,0 +1,9 @@
+[tools]
+bun = "latest"
+go = "latest"
+node = "latest"
+php = "latest"
+pnpm = "latest"
+
+[tool_alias]
+php = "github:nunomaduro/static-php-builds"
