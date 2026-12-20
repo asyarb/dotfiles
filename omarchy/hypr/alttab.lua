@@ -53,6 +53,9 @@ hl.on("input.keyboard.key", function(keycode, _, state)
 	end
 end)
 
+-- The switcher appears and goes at once instead of fading.
+hl.layer_rule({ name = "asyarb-alttab", match = { namespace = "^asyarb-alttab$" }, no_anim = true })
+
 -- Replace Omarchy's Alt+Tab window cycling.
 hl.unbind("ALT + TAB")
 hl.unbind("ALT + SHIFT + TAB")
