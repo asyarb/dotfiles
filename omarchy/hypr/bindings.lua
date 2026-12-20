@@ -35,6 +35,9 @@ o.bind("Home", "Screenshot", "omarchy-capture-screenshot")
 -- ctrl+h/j/k/l moves between Ghostty splits, or goes to nvim/fzf/the prompt.
 require("hypr.ghostty")
 
+-- macOS-style Alt+Tab between apps across workspaces, most recent first.
+require("hypr.alttab")
+
 -- Hold Ctrl+PageDown for push-to-talk dictation (Hex). On Wayland Hex can't
 -- see its own global hotkey, so Hyprland sends the start/stop like Right Alt.
 if o.dictation_installed() then

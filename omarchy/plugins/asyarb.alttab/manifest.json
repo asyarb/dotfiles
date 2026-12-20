@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "asyarb.alttab",
+  "name": "Alt+Tab",
+  "version": "1.0.0",
+  "author": "asyarb",
+  "description": "macOS-style app switcher across workspaces, most recently used first",
+  "kinds": [
+    "overlay"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "overlay": "Switcher.qml"
+  }
+}
