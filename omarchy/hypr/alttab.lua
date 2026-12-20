@@ -1,5 +1,5 @@
 -- macOS-style Alt+Tab across workspaces, drawn by the asyarb.alttab shell
--- plugin (omarchy/plugins/asyarb.alttab). Hold Alt and tap Tab (Shift+Tab to
+-- plugin (omarchy/omarchy/plugins/asyarb.alttab). Hold Alt and tap Tab (Shift+Tab to
 -- go back) to pick an app, most recently used first; letting go of Alt
 -- switches to it, Alt+Escape closes the switcher without switching.
 --
