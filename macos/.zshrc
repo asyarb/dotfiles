@@ -125,3 +125,6 @@ export PATH=/Users/anthonyyarbrough/.opencode/bin:$PATH
 
 # Vite+ bin (https://viteplus.dev)
 . "/Users/anthonyyarbrough/.config/vite-plus/env"
+
+# Blood
+export PATH="$HOME/.blood/bin:$PATH"
